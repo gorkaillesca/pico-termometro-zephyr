@@ -1,9 +1,9 @@
 #ifndef SENSOR_H
 #define SENSOR_H
 
-#include <zephyr/drivers/sensor.h>
+#include <stdint.h>
 
 int sensor_iniciar(void);
-int sensor_leer_temperatura(struct sensor_value *val);
+int sensor_leer_temperatura(int32_t *mili_grados);
 
 #endif

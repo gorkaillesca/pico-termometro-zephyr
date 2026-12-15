@@ -14,15 +14,17 @@ int main(void) {
     }
 
     while (1) {
-        struct sensor_value temp;
+        int32_t temp;
 
         if (sensor_leer_temperatura(&temp) == 0) {
-            printk("Temperatura: %d.%02d C\n", temp.val1, temp.val2 / 10000);
+            int entero = temp / 1000;
+            int decimales = (temp < 0 ? -temp : temp) % 1000 / 10;
+            printk("Temperatura: %d.%02d C\n", entero, decimales);
 
             int parpadeos;
-            if (temp.val1 < 25)       parpadeos = 1;
-            else if (temp.val1 < 30)  parpadeos = 2;
-            else                      parpadeos = 3;
+            if (temp < 25000)       parpadeos = 1;
+            else if (temp < 30000)  parpadeos = 2;
+            else                    parpadeos = 3;
 
             led_parpadear(parpadeos, 150);
         }
